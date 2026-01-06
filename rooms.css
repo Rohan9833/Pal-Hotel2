@@ -1,0 +1,362 @@
+/* --- ROOMS PAGE HERO SECTION --- */
+body{
+    margin: 0;
+    padding: 0;
+}
+.rooms-page-hero {
+    position: relative;
+    /* Bedroom image URL */
+    background-image: url('/images/hero.png'); 
+    background-size: cover;
+    background-position: center;
+    height: 450px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Image ke neeche shadow */
+}
+
+.hero-page-overlay-content {
+    position: relative;
+    z-index: 1;
+    background-color: rgba(0, 0, 0, 0.2); /* Thoda lighter overlay */
+    padding: 20px 40px;
+    border-radius: 8px;
+}
+
+.rooms-page-hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+.rooms-page-hero p {
+    max-width: 700px;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.scroll-down-btn {
+    display: inline-block;
+    color: white;
+    font-size: 1.5rem;
+    border: 2px solid white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    line-height: 38px;
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.scroll-down-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- ROOMS LISTINGS SECTION --- */
+.room-listings-section {
+    padding: 80px 5%;
+    background-color: white;
+}
+
+.rooms-listing-grid {
+    display: grid;
+    /* Desktop pe 3 equal columns */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.room-listing-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.listing-image-container {
+    /* Placeholder for room image */
+    background-color: #f0f0f0; 
+    /* height: 200px;  */
+    /* background-image: url(); */
+    background-size: cover;
+    background-position: center;
+}
+.listing-image-container img{
+    margin: 0 auto ;
+    display: block;
+}
+
+.listing-details {
+    padding: 15px;
+    text-align: left;
+}
+
+.listing-details h4 {
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.price {
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.availability {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.room-icons i {
+    color: var(--primary-color);
+    margin-right: 15px;
+    opacity: 0.7;
+}
+
+.btn-book-listing {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px;
+    border-radius: 4px;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+.btn-book-listing:hover {
+    background-color: #6a533a;
+}
+
+/* --- Global Variables (Ensure these are at the very top of styles.css) --- */
+:root {
+    --primary-color: #8b6e4e; /* Brownish color (like Book Now button) */
+    --secondary-color: #333; /* Dark text color */
+    --light-bg: #f8f8f8; /* Off-white background */
+    --text-light: #f4f4f4; /* Footer text color */
+    --footer-bg: #8b6e4e; /* Footer background color */
+}
+
+/* --- 1. HEADER STYLES (NAVBAR) --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative; /* For mobile menu positioning */
+}
+
+.logo-text {
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Desktop Links */
+.desktop-nav a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    margin-left: 25px;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.desktop-nav a.active {
+    font-weight: bold;
+    color: var(--primary-color); /* Highlight active page */
+}
+
+.book-btn {
+    text-decoration: none;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+/* Hamburger Icon (initially hidden) */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+/* Mobile Menu (initially hidden) */
+.mobile-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    flex-direction: column;
+}
+
+.mobile-nav.active {
+    display: flex; /* Shown by JavaScript */
+}
+
+.mobile-nav a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    padding: 15px 5%;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+
+/* --- 2. FOOTER STYLES --- */
+.main-footer {
+    background-color: var(--footer-bg);
+    color: var(--text-light);
+    padding: 60px 5% 0 5%;
+}
+
+.footer-grid {
+    display: grid;
+    /* Desktop layout: 5 columns */
+    grid-template-columns: 2fr repeat(4, 1fr); 
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.footer-col h5 {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.footer-logo {
+    font-family: serif;
+    font-size: 2rem;
+    font-weight: normal;
+    margin-bottom: 20px;
+    color: var(--text-light);
+}
+
+.about-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.9rem;
+    opacity: 0.9;
+    transition: color 0.3s;
+}
+
+.newsletter-form {
+    display: flex;
+    max-width: 300px;
+}
+
+.newsletter-form input[type="email"] {
+    flex: 1;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    font-size: 0.9rem;
+}
+
+.newsletter-form button {
+    background-color: var(--footer-bg); 
+    color: white;
+    padding: 10px 20px;
+    border: 1px solid white;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.copyright-bar {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0.7;
+}
+
+
+/* --- 3. RESPONSIVENESS (Media Queries) --- */
+
+@media (max-width: 900px) {
+    /* Header Responsive */
+    .desktop-nav, .book-btn {
+        display: none;
+    }
+    .hamburger {
+        display: block; /* Show hamburger icon */
+    }
+
+    /* Footer Responsive */
+    .footer-grid {
+        grid-template-columns: 1fr; /* Stack columns on mobile */
+        gap: 30px;
+        text-align: center;
+    }
+    .footer-col ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    .newsletter-form {
+        max-width: 100%;
+        justify-content: center;
+    }
+}
+
+/* --- MEDIA QUERY FOR ROOMS PAGE (Responsiveness) --- */
+
+@media (max-width: 992px) {
+    .rooms-listing-grid {
+        /* Tablet pe 2 columns */
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    footer{
+        display: none;
+    }
+    .rooms-listing-grid {
+        /* Mobile pe single column */
+        grid-template-columns: 1fr;
+    }
+    .rooms-page-hero h1 {
+        font-size: 2.8rem;
+    }
+}

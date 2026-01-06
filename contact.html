@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Paradise View</title>
+    <link rel="stylesheet" href="contact.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <a href="index.html" class="logo-text"><span class="logo-text">🏠PV</span></a>
+        </div>
+        <nav class="desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="about-us.html">About</a>
+            <a href="contact.html" class="active">Contact</a>
+            <a href="booking.html">Booking</a>
+        </nav>
+        <a href="#" class="book-btn">Book now</a>
+        <button class="hamburger" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+        <nav class="mobile-nav">
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="about-us.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="booking.html">Booking</a>
+        </nav>
+    </header>
+
+    <section class="contact-page-hero">
+        <div class="hero-page-overlay-content">
+            <h1>Contact us</h1>
+            <p>The elegant luxury bedrooms in this gallery showcase custom interior designs & decorating ideas. View pictures and find your perfect luxury bedroom design.</p>
+        </div>
+    </section>
+
+    <section class="contact-form-section">
+        <form class="contact-form">
+            <div class="form-group half-width">
+                <label for="fullname">Fullname</label>
+                <input type="text" id="fullname" placeholder="e.g John Doctor" required>
+            </div>
+            
+            <div class="form-group half-width">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="john.doctor@gmail.com" required>
+            </div>
+            
+            <div class="form-group full-width">
+                <label for="message">Message</label>
+                <textarea id="message" rows="6" placeholder="Message" required></textarea>
+            </div>
+            
+            <div class="form-group full-width">
+                 <button type="submit" class="send-message-btn">Send Message</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="map-section">
+        <div class="map-iframe-container">
+            <iframe 
+                src="http://googleusercontent.com/maps/embed/v1/place?q=Mexican%20Craft%20Market&key=YOUR_API_KEY"
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col about-us">
+                <h4 class="footer-logo">Paradise View</h4>
+                <p class="about-text">The service at the Hotel Monteleone was exceptional. There was absolutely no issue that was not addressed timely and with satisfactory results. We were particularly impressed with how the hotel staff anticipated our needs...</p>
+            </div>
+            <div class="footer-col">
+                <h5>Quick links</h5>
+                <ul><li><a href="#">Room booking</a></li><li><a href="#">Rooms</a></li><li><a href="#">Contact</a></li><li><a href="#">Explore</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h5>Company</h5>
+                <ul><li><a href="#">Privacy policy</a></li><li><a href="#">Refund policy</a></li><li><a href="#">F.A.Q</a></li><li><a href="#">About</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h5>Social media</h5>
+                <ul><li><a href="#">Facebook</a></li><li><a href="#">Twitter</a></li><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li></ul>
+            </div>
+            <div class="footer-col newsletter-col">
+                <h5>Newsletter</h5>
+                <p>Kindly subscribe to our newsletter to get latest deals on our rooms and vacation discount.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright-bar">
+            <p>Paradise view 2023</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script> 
+</body>
+</html>

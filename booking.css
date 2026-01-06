@@ -1,0 +1,292 @@
+/* --- BOOKING PAGE SECTION --- */
+/* --- Global Variables (Ensure these are at the very top of styles.css) --- */
+:root {
+    --primary-color: #8b6e4e; /* Brownish color */
+    --secondary-color: #333; /* Dark text color */
+    --text-light: #f4f4f4; /* Footer text color */
+    --footer-bg: #8b6e4e; /* Footer background color */
+}
+body{
+    margin: 0;
+    padding: 0;
+}
+
+/* --- 1. HEADER STYLES (NAVBAR) --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative; 
+}
+
+.logo-text {
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Desktop Links */
+.desktop-nav a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    margin-left: 25px;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.desktop-nav a.active-btn,
+.desktop-nav a.active {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.book-btn {
+    text-decoration: none;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+/* Hamburger Icon (initially hidden) */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+/* Mobile Menu (initially hidden) */
+.mobile-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    flex-direction: column;
+}
+
+.mobile-nav.active {
+    display: flex; /* Shown by JavaScript */
+}
+
+.mobile-nav a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    padding: 15px 5%;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+
+/* --- 2. FOOTER STYLES --- */
+.main-footer {
+    background-color: var(--footer-bg);
+    color: var(--text-light);
+    padding: 60px 5% 0 5%;
+}
+
+.footer-grid {
+    display: grid;
+    /* Desktop layout: 5 columns */
+    grid-template-columns: 2fr repeat(4, 1fr); 
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.footer-col h5 {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.footer-logo {
+    font-family: serif;
+    font-size: 2rem;
+    font-weight: normal;
+    margin-bottom: 20px;
+    color: var(--text-light);
+}
+
+.about-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.9rem;
+    opacity: 0.9;
+    transition: color 0.3s;
+}
+
+.newsletter-form {
+    display: flex;
+    max-width: 300px;
+}
+
+.newsletter-form input[type="email"] {
+    flex: 1;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    font-size: 0.9rem;
+}
+
+.newsletter-form button {
+    background-color: var(--footer-bg); 
+    color: white;
+    padding: 10px 20px;
+    border: 1px solid white;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.copyright-bar {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0.7;
+}
+
+
+/* --- 3. RESPONSIVENESS (Media Queries for Header and Footer) --- */
+
+@media (max-width: 900px) {
+    /* Header Responsive */
+    .desktop-nav, .book-btn {
+        display: none;
+    }
+    .hamburger {
+        display: block; /* Show hamburger icon */
+    }
+
+    /* Footer Responsive */
+    .footer-grid {
+        grid-template-columns: 1fr; /* Stack columns on mobile */
+        gap: 30px;
+        text-align: center;
+    }
+    .footer-col ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    .newsletter-form {
+        max-width: 100%;
+        justify-content: center;
+    }
+}
+
+.booking-page-section {
+    padding: 60px 5%;
+    background-color: var(--light-bg); /* Light background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh; /* Minimum height so footer is at bottom */
+}
+
+.booking-form-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    max-width: 500px; /* Form ki width set ki */
+    width: 100%;
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.booking-form .form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.booking-form label {
+    font-size: 1rem;
+    color: var(--secondary-color);
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.booking-form input {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    width: 100%;
+    transition: border-color 0.3s;
+}
+
+.booking-form input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+/* Specific styling for Date inputs to show calendar icon and match placeholder style */
+input[type="date"] {
+    position: relative;
+    /* Date input ke default icon ko hide karke custom icon add kar sakte ho CSS mein, 
+       par yahan browser ke default calendar ko use kiya hai. */
+    background-color: transparent; 
+}
+
+/* Submit Button */
+.booking-submit-btn {
+    background-color: var(--footer-bg); /* Orange color from the image */
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.booking-submit-btn:hover {
+    background-color: #735b42; /* Slightly darker orange on hover */
+}
+
+/* --- Responsive adjustments (Mobile) --- */
+@media (max-width: 600px) {
+    .booking-form-container {
+        padding: 30px 20px;
+    }
+    footer{
+        display: none;
+    }
+}

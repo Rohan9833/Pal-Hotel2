@@ -1,0 +1,913 @@
+/* Global Styles aur Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+:root {
+    --primary-color: #8b6e4e; /* Brownish color */
+    --primary-hover: #6a533a;
+    --secondary-color: #333;
+    --light-bg: #f8f8f8;
+    --white:#ffffff;
+    --fotter-background: #795f42e1 ;
+}
+
+/* Header Styling */
+.main-header {
+    display: flex;
+    justify-content: space-between; /* Logo, Nav, Button ko spread karega */
+    align-items: center;
+    padding: 15px 5%; /* Thodi padding around the header */
+    background-color: #f8f8f8; /* Light background */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative; /* Mobile nav positioning ke liye */
+}
+
+/* Logo */
+.logo-text {
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color); /* Logo color, image se inspired */
+}
+
+/* Desktop Navigation Links */
+.desktop-nav a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    margin-left: 25px;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.desktop-nav a:hover {
+    color: var(--primary-color);
+}
+
+/* Book Now Button */
+.book-btn {
+    text-decoration: none;
+    background-color: var(--primary-color); /* Brownish color */
+    color: white;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.book-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Hamburger Icon (Initially hidden on Desktop) */
+.hamburger {
+    display: none; /* Desktop pe hide kar diya */
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+/* Mobile Navigation (Initially hidden) */
+.mobile-nav {
+    display: none;
+    position: absolute;
+    top: 100%; /* Header ke just neeche */
+    left: 0;
+    width: 100%;
+    background-color: #f8f8f8;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    flex-direction: column; /* Links vertically aayenge */
+}
+
+.mobile-nav.active {
+    display: flex; /* JS se 'active' class add hone par show hoga */
+}
+
+.mobile-nav a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    padding: 15px 5%;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+.mobile-nav a:last-child {
+    border-bottom: none;
+}
+/* Base Styles */
+
+
+/* body {
+    padding: 0;
+    margin: 0;
+    font-family: sans-serif;
+    color: var(--secondary-color);
+} */
+
+/* --- Hero Section Layout (Desktop First) --- */
+.hero-section {
+    display: grid;
+    /* 3 areas for desktop: content (left), image (right), and form (bottom) */
+    grid-template-columns: 1fr 1fr; 
+    grid-template-rows: auto auto;
+    grid-template-areas: 
+        "content image"
+        "form form";
+    gap: 20px;
+    padding: 50px 5%; /* Top/Bottom padding zyada rakha hai */
+    background-color: #fff;
+}
+
+.hero-content {
+    grid-area: content;
+    padding-right: 20px; /* Image se thoda gap */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-image-container {
+    position: relative;
+    grid-area: image;
+}
+
+.hero-image-container img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 8px;
+}
+.hero-img{
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-color: #f0ac6212;
+    top: 0;
+}
+
+/* --- Content Styling --- */
+.hotel-name {
+    font-family: serif; /* For the script font look */
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.hero-content h2 {
+    font-size: 3.5rem; /* Bada font size for impact */
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* CTA Buttons */
+.cta-buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-book-now {
+    text-decoration: none;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+.btn-book-now:hover {
+    background-color:var(--primary-hover);
+}
+
+.btn-take-tour {
+    text-decoration: none;
+    color: var(--secondary-color);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.btn-take-tour i {
+    background-color: #00b894; /* Tealish green circle for play button */
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px;
+}
+
+/* --- Booking Form Bar --- */
+.booking-form-bar {
+    grid-area: form;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: white; /* Thoda sa white background agar main section white nahi hai */
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Subtle shadow for lift */
+    margin-top: 20px; /* Hero content se gap */
+}
+
+.form-item {
+    display: flex;
+    flex-direction: column;
+    padding: 0 10px;
+    border-right: 1px solid #eee;
+}
+
+.form-item:last-of-type {
+    border-right: none;
+}
+
+.form-item i {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.form-item label {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+.form-item select, 
+.form-item span,
+.form-item input {
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+    appearance: none; /* Remove default dropdown arrow */
+    cursor: pointer;
+    padding-right: 5px;
+}
+
+.form-book-btn {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.form-book-btn:hover{
+    background-color: var(--primary-hover);
+}
+
+/* Variables ko maintain rakho agar pichle code se aarahe hain */
+
+/* --- Facilities Section Styling --- */
+.facilities-section {
+    padding: 80px 5%;
+    text-align: center;
+    background-color: white;
+}
+
+.section-header {
+    margin-bottom: 50px;
+}
+
+.section-header h3 {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.section-header p {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* --- Facilities Grid (Desktop Layout) --- */
+.facilities-grid {
+    display: grid;
+    /* Desktop pe 4 barabar columns */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px;
+}
+
+.facility-item {
+    background-color: var(--light-bg); /* Off-white background jaisa image mein hai */
+    padding: 40px 20px;
+    border-radius: 6px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Optional subtle shadow */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.facility-item:hover {
+    transform: translateY(-5px); /* Hover effect */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.facility-item i {
+    font-size: 3rem; /* Icon size */
+    color: var(--primary-color); /* Brownish icon color */
+    margin-bottom: 20px;
+    display: block; /* Center align karne ke liye */
+}
+
+.facility-item h4 {
+    font-size: 1.1rem;
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+/* Variables ko maintain rakho */
+
+
+/* --- Rooms Section Styling --- */
+.rooms-section {
+    position: relative;
+    /* Yahan apni background image ki URL daalna */
+    background-image: url('/images/Hotelroomsbg.png'); 
+    /* background-size: cover; */
+    /* background-position: center; */
+    padding: 100px 5%; /* Top/bottom padding for space */
+    text-align: center;
+    z-index: 1; /* Content ko upar laane ke liye */
+}
+
+/* Background Image Overlay (thoda sa blur aur dim karne ke liye) */
+.rooms-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #6a533aba ; /* Dark semi-transparent color */
+    /* backdrop-filter: blur(2px);  */
+    z-index: 2;
+}
+
+/* Header (overlay ke upar aayega) */
+.rooms-header {
+    position: relative;
+    z-index: 3;
+    color: var(--white);
+    margin-bottom: 50px;
+}
+
+.rooms-header h3 {
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.rooms-header p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* --- Rooms Grid (Desktop Layout) --- */
+.rooms-grid {
+    display: grid;
+    /* Desktop pe 3 barabar columns */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+    position: relative;
+    z-index: 3;
+    max-width: 1200px; /* Optional: Center the grid */
+    margin: 0 auto;
+}
+
+/* Room Card */
+.room-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    text-align: left;
+}
+
+.room-image-container {
+    position: relative;
+    margin-bottom: 15px;
+    overflow: hidden; /* Image corners round karne ke liye */
+    border-radius: 8px;
+}
+
+.room-image-container img {
+    /* Agar tum img tag use kar rahe ho, toh */
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.room-availability {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: var(--white);
+    font-size: 0.8rem;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.room-features {
+    font-size: 1rem;
+    color: var(--secondary-color);
+    line-height: 1.5;
+}
+
+/* Variables ko maintain rakho */
+
+
+/* --- About Section Styling --- */
+.about-section {
+    padding: 80px 5%;
+    background-color: white;
+}
+
+.section-header-about {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+}
+
+.section-header-about h3 {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+.section-header-about p {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* --- Content Grid (Desktop Layout) --- */
+.about-content-grid {
+    display: flex; /* Flexbox use kiya for simplicity */
+    gap: 30px;
+    align-items: flex-start; /* Items top se start honge */
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: var(--light-bg);
+}
+
+.about-image-container {
+    flex: 1; /* Equal width to image container */
+}
+
+.about-image-container img {
+    /* Agar tum img tag use kar rahe ho, toh */
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.about-map-container {
+    flex: 1; /* Equal width to map container */
+    padding-top: 20px; /* Thoda gap image ke top se match karne ke liye */
+    text-align: left;
+}
+
+.map-placeholder {
+    height: 300px; /* Height for the map area */
+    background-color: #eee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #999;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.map-label {
+    font-size: 1rem;
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+/* ... [Previous CSS code] ... */
+
+/* New container for the responsive map */
+.map-iframe-container {
+    position: relative;
+    width: 100%;
+    /* 16:9 aspect ratio ke liye (height 56.25% of width) */
+    /* Pichli height: 300px ko maintain karne ke liye directly height set kar di */
+    height: 300px; 
+    border-radius: 8px;
+    overflow: hidden; /* Iframe corners round karne ke liye */
+    margin-bottom: 10px;
+}
+
+.map-iframe-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Variables ko maintain rakho */
+
+
+/* --- Landmarks Section Styling --- */
+.landmarks-section {
+    padding: 80px 5%;
+    background-color: var(--light-bg); /* Off-white background */
+    text-align: center;
+}
+
+.section-header-landmarks h3 {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 50px;
+}
+
+/* --- Landmarks Grid (Desktop Layout) --- */
+.landmarks-grid {
+    display: grid;
+    /* Desktop pe 3 barabar columns */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Landmark Card */
+.landmark-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    text-align: left;
+    height: 100%; /* Ensure all cards are same height */
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s;
+}
+
+.landmark-card:hover {
+    transform: translateY(-3px);
+}
+
+.landmark-card h4 {
+    font-size: 1.3rem;
+    color: var(--primary-color); /* Orange color */
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.landmark-card p {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Variables ko maintain rakho */
+
+
+/* --- Footer Styling --- */
+.main-footer {
+    background-color: var(--fotter-background);
+    color:var(--white) ;
+    padding: 60px 5% 0 5%; /* Bottom padding copyright bar ke liye choda hai */
+}
+
+.footer-grid {
+    display: grid;
+    /* Desktop pe 5 columns: 2fr for About, 1fr each for others */
+    grid-template-columns: 2fr repeat(4, 1fr); 
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.footer-col h5 {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Logo/About Text */
+.footer-logo {
+    font-family: serif; /* Script font look */
+    font-size: 2rem;
+    font-weight: normal;
+    margin-bottom: 20px;
+    color: var(--text-light);
+}
+
+.about-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+/* Links (Quick links, Company, Social Media) */
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.9rem;
+    opacity: 0.9;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: var(--accent-color);
+}
+
+/* Newsletter */
+.newsletter-col p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+.newsletter-form {
+    display: flex;
+    max-width: 300px;
+}
+
+.newsletter-form input[type="email"] {
+    flex: 1;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px 0 0 4px; /* Left side rounded */
+    font-size: 0.9rem;
+}
+
+.newsletter-form button {
+    background-color: var(--primary-color); /* Same as footer BG */
+    color: white;
+    padding: 10px 20px;
+    border: 1px solid white; /* Border jaisa dikh raha hai */
+    border-radius: 0 4px 4px 0; /* Right side rounded */
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.newsletter-form button:hover {
+    background-color: var(--accent-color);
+}
+
+/* Copyright Bar */
+.copyright-bar {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0.7;
+}
+
+/* --- Media Query for Responsiveness (Tablet and Mobile) --- */
+@media (max-width: 768px){
+    footer{
+        display: none;
+    }
+}
+
+
+@media (max-width: 1200px) {
+    .footer-grid {
+        /* Ab 3 columns: 2fr, 1fr, 1fr */
+        grid-template-columns: 2fr repeat(2, 1fr); 
+    }
+    /* Newsletter aur Social Media ko 2nd row mein combine kar dete hain */
+    .newsletter-col {
+        grid-column: span 1; 
+        grid-row: 2;
+    }
+    .footer-col:nth-child(4) { /* Social media column */
+        grid-column: span 1; 
+        grid-row: 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-grid {
+        /* Single column mein stack kar dete hain */
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center; /* Center align all text for mobile */
+    }
+
+    .footer-col {
+        text-align: center;
+    }
+
+    .footer-col ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .footer-col ul li {
+        margin-bottom: 0;
+    }
+
+    .newsletter-form {
+        max-width: 100%;
+        justify-content: center;
+    }
+    
+    .about-us {
+        order: -1; /* About section ko pehle dikhaya */
+    }
+}
+
+/* --- Media Query for Responsiveness (Tablet and Mobile) --- */
+
+@media (max-width: 992px) {
+    .landmarks-grid {
+        /* Tablet pe 2 columns */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .landmarks-section {
+        padding: 50px 5%;
+    }
+    
+    .landmarks-grid {
+        /* Mobile pe single column */
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .section-header-about h3{
+        white-space: normal;
+        font-size: 2rem;
+    }
+}
+
+/* ... [Rest of the CSS code remains the same] ... */
+
+/* --- Media Query for Responsiveness (Mobile) --- */
+@media (max-width: 768px) {
+    .about-content-grid {
+        flex-direction: column; /* Columns ko vertical stack kar diya */
+        gap: 40px;
+    }
+
+    .about-section {
+        padding: 50px 5%;
+    }
+    
+    .about-map-container {
+        padding-top: 0;
+        text-align: center; /* Map label ko center kiya */
+    }
+}
+
+
+/* --- Media Query for Responsiveness (Tablet and Mobile) --- */
+
+@media (max-width: 992px) {
+    .rooms-grid {
+        /* Tablet pe 2 columns */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .rooms-section {
+        padding: 50px 5%;
+    }
+    
+    .rooms-grid {
+        /* Mobile pe single column */
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* --- Media Query for Responsiveness (Tablet and Mobile) --- */
+
+/* For tablets and smaller laptops */
+@media (max-width: 1024px) {
+    .facilities-grid {
+        /* Ab 2 columns kar dete hain */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+}
+
+/* For mobile phones */
+@media (max-width: 550px) {
+    .facilities-grid {
+        /* Ab single column kar dete hain */
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .facilities-section {
+        padding: 50px 5%;
+    }
+}
+
+/* --- Media Query for Responsiveness (Mobile Screens) --- */
+@media (max-width: 900px) {
+    /* Hero section grid change */
+    .hero-section {
+        grid-template-columns: 1fr; /* Single column */
+        grid-template-areas: 
+            "content"
+            "image"
+            "form";
+        padding: 40px 5%;
+    }
+
+    .hero-content {
+        padding-right: 0;
+        text-align: center; /* Content ko center kar diya */
+    }
+
+    .hotel-name {
+        font-size: 1.8rem;
+    }
+
+    .hero-content h2 {
+        font-size: 2.5rem;
+    }
+
+    .cta-buttons {
+        justify-content: center; /* Buttons ko center mein laao */
+    }
+
+    /* Booking Form Bar becomes a vertical stack */
+    .booking-form-bar {
+        flex-direction: column;
+        align-items: stretch; /* Poori width lega */
+        gap: 15px;
+        padding: 20px 15px;
+    }
+
+    .form-item {
+        border-right: none;
+        border-bottom: 1px solid #eee; /* Items ke beech mein line */
+        padding-bottom: 15px;
+        padding-top: 5px;
+    }
+
+    .form-item:last-of-type {
+        border-bottom: none;
+    }
+
+    .form-book-btn {
+        width: 100%; /* Button poori width lega */
+        margin-top: 10px;
+    }
+}
+
+
+/* --- Responsive Media Query --- */
+/* Jab screen width 768px ya usse kam ho */
+@media (max-width: 768px) {
+    /* Desktop navigation aur button ko hide kar do */
+    .desktop-nav,
+    .book-btn {
+        display: none;
+    }
+
+    /* Hamburger icon ko show kar do */
+    .hamburger {
+        display: block;
+    }
+
+    /* Header ko justify-content: space-between se space-around ya center kar sakte ho agar zaroorat ho */
+    .main-header {
+        justify-content: space-between;
+    }
+}

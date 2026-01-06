@@ -1,0 +1,345 @@
+/* --- Global Styles and Variables --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+:root {
+    --primary-color: #8b6e4e; /* Brownish color (like Book Now button) */
+    --secondary-color: #333; /* Dark text color */
+    --light-bg: #f8f8f8; /* Off-white background */
+    --text-light: #f4f4f4; /* Footer text color */
+    --footer-bg: #8b6e4e; /* Footer background color */
+}
+
+/* --- 1. HEADER STYLES (From First Prompt) --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.logo-text {
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.desktop-nav a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    margin-left: 25px;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+/* .desktop-nav a.active {
+    font-weight: bold; 
+    color: var(--primary-color);
+} */
+
+.book-btn {
+    text-decoration: none;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+.mobile-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    flex-direction: column;
+}
+
+.mobile-nav.active {
+    display: flex;
+}
+
+.mobile-nav a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    padding: 15px 5%;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+/* --- 2. ABOUT HERO SECTION STYLES --- */
+.about-hero-section {
+    position: relative;
+    /* Placeholder for the bedroom image */
+    background-image: url('/images/hero.png'); 
+    background-size: cover;
+    background-position: center;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-overlay-content {
+    position: relative;
+    z-index: 1;
+    background-color: rgba(0, 0, 0, 0.095);
+    padding: 20px 40px;
+    border-radius: 8px;
+}
+
+.about-hero-section h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.about-hero-section p {
+    max-width: 600px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+
+/* --- 3. MANAGER/STORY SECTION STYLES --- */
+.manager-story-section {
+    padding: 80px 5%;
+    background-color: white;
+}
+
+.story-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Desktop: Image(1fr) Text(2fr) */
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.manager-image-col img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.manager-name {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+.story-text-col p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+/* --- 4. CLIENTS SECTION STYLES --- */
+.clients-section {
+    padding: 50px 5% 80px 5%;
+    background-color: white;
+    text-align: center;
+}
+
+.clients-section h3 {
+    font-size: 2rem;
+    color: var(--secondary-color);
+    margin-bottom: 40px;
+}
+
+.clients-logo-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.clients-logo-grid img {
+    max-width: 100px;
+    height: auto;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+/* --- 5. FOOTER STYLES (From Last Prompt) --- */
+.main-footer {
+    background-color: var(--footer-bg);
+    color: var(--text-light);
+    padding: 60px 5% 0 5%;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr repeat(4, 1fr); 
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.footer-col h5 {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.footer-logo {
+    font-family: serif;
+    font-size: 2rem;
+    font-weight: normal;
+    margin-bottom: 20px;
+    color: var(--text-light);
+}
+
+.about-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.9rem;
+    opacity: 0.9;
+    transition: color 0.3s;
+}
+
+.newsletter-form {
+    display: flex;
+    max-width: 300px;
+}
+
+.newsletter-form input[type="email"] {
+    flex: 1;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    font-size: 0.9rem;
+}
+
+.newsletter-form button {
+    background-color: var(--footer-bg); 
+    color: white;
+    padding: 10px 20px;
+    border: 1px solid white;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.copyright-bar {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0.7;
+}
+
+/* --- MEDIA QUERIES (Responsiveness) --- */
+
+/* Tablet and smaller Laptops */
+@media (max-width: 1200px) {
+    .footer-grid {
+        grid-template-columns: 2fr repeat(2, 1fr); 
+    }
+    .newsletter-col {
+        grid-column: span 1; 
+        grid-row: 2;
+    }
+    .footer-col:nth-child(4) {
+        grid-column: span 1; 
+        grid-row: 2;
+    }
+}
+
+/* Tablet to Mobile */
+@media (max-width: 900px) {
+    footer{
+        display: none;
+    }
+    /* Header */
+    .desktop-nav, .book-btn {
+        display: none;
+    }
+    .hamburger {
+        display: block;
+    }
+
+    /* Manager/Story container stacks */
+    .story-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .manager-image-col {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    /* Footer stacks */
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+    .footer-col ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    .newsletter-form {
+        max-width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Small Mobile Phones */
+@media (max-width: 600px) {
+    .about-hero-section h1 {
+        font-size: 2.5rem;
+    }
+    .clients-logo-grid img {
+        max-width: 80px;
+    }
+}

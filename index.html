@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <a href="index.html" class="logo-text"><span class="logo-text">🏠PV</span></a>
+            
+        </div>
+
+        <nav class="desktop-nav">
+            <a href="index.html" class="active">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="about-us.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="booking.html">Booking</a>
+            
+
+        </nav>
+
+        <a href="#" class="book-btn">Book now</a>
+
+        <button class="hamburger" aria-label="Toggle navigation">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <nav class="mobile-nav">
+            <a href="index.html" class="active">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="about-us.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="booking.html">Booking</a>
+        </nav>
+        
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hotel-name">Paradise View</h1>
+            <h2>Hotel for every moment rich in emotion</h2>
+            <p class="subtitle">Every moment feels like the first time in paradise view</p>
+            
+            <div class="cta-buttons">
+                <a href="booking.html" class="btn-book-now">Book now</a>
+                <a href="booking.html" class="btn-take-tour">
+                    <i class="fas fa-play"></i> Take a tour
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image-container">
+            <img src="/images/a.webp" alt="">
+            <div class="hero-img"></div>
+        </div>
+
+        <div class="booking-form-bar">
+            <div class="form-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <label>Location</label>
+                <select><option>Abuja</option></select>
+            </div>
+            <div class="form-item">
+                <i class="fas fa-bed"></i>
+                <label>Room type</label>
+                <select><option>Standard</option></select>
+            </div>
+            <div class="form-item">
+                <i class="fas fa-user"></i>
+                <label>Person</label>
+                <select>
+                    <option>01</option>
+                    <option>02</option>
+                    <option>03</option>
+                    <option>04</option>
+                    <option>05</option>
+                    <option>06</option>
+                    <option>6+</option>
+                </select>
+            </div>
+            <div class="form-item date-input">
+                <i class="far fa-calendar-alt"></i>
+                <label>Check in</label>
+                <!-- <input type="text" placeholder="09 Mar 2023"> -->
+                <span>09 Mar 2023</span>
+            </div>
+            <div class="form-item date-input">
+                <i class="far fa-calendar-alt"></i>
+                <label>Check out</label>
+                <span>13 Mar 2023</span>
+            </div>
+            <button class="form-book-btn" onclick="{window.location.href=`booking.html`}">Book Now</button>
+        </div>
+    </section>
+
+    <section class="facilities-section">
+        <div class="section-header">
+            <h3>Our Facilities</h3>
+            <p>We offer modern (5 star) hotel facilities for your comfort.</p>
+        </div>
+
+        <div class="facilities-grid">
+            <div class="facility-item">
+                <i class="fas fa-swimmer"></i> <h4>Swimming Pool</h4>
+            </div>
+
+            <div class="facility-item">
+                <i class="fas fa-wifi"></i> <h4>Wifi</h4>
+            </div>
+
+            <div class="facility-item">
+                <i class="fas fa-utensils"></i> <h4>Breakfast</h4>
+            </div>
+
+            <div class="facility-item">
+                <i class="fas fa-dumbbell"></i> <h4>Gym</h4>
+            </div>
+        </div>
+    </section>
+
+    <section class="rooms-section">
+        <div class="rooms-overlay"></div> <div class="rooms-header">
+            <h3>Luxurious Rooms</h3>
+            <p>All room are design for your comfort</p>
+        </div>
+
+        <div class="rooms-grid">
+            <div class="room-card">
+                <div class="room-image-container">
+                    <img src="/images/Rectangle 10 (1).png" alt="">
+                    <span class="room-availability">2 Rooms available</span>
+                </div>
+                <p class="room-features">Television set, Extra sheets and Breakfast</p>
+            </div>
+
+            <div class="room-card">
+                <div class="room-image-container">
+                    <img src="/images/Rectangle 10 (2).png" alt="">
+                    <span class="room-availability">4 Rooms available</span>
+                </div>
+                <p class="room-features">Television set, Extra sheets, Breakfast, and fireplace</p>
+            </div>
+
+            <div class="room-card">
+                <div class="room-image-container">
+                    <img src="/images/Rectangle 10.png" alt="">
+                    <span class="room-availability">8 Rooms available</span>
+                </div>
+                <p class="room-features">Television set, Extra sheets, Breakfast, and fireplace. Console and bed rest.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="section-header-about">
+            <h3>About RAMESHWARAM</h3>
+            <p>Rameshwaram is a holy island town in Tamil Nadu, famous for its grand temples, sacred *teerthams*, and spiritual significance as one of the Char Dham pilgrimage sites. Discover the divine spirit of India with Pal Hotel, close to the sea and vibrant local life.</p>
+        </div>
+
+        <div class="about-content-grid">
+            <div class="about-image-container">
+                <img src="/images/a.webp" alt="">
+            </div>
+
+            <div class="about-map-container">
+                <div class="map-iframe-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15750.061100471226!2d79.30072733983346!3d9.287528029090414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b01e3dc4949ac6d%3A0x9ffdab70cc4aa4ba!2sSri%20Arulmigu%20Ramanathaswamy%20Temple!5e0!3m2!1sen!2sin!4v1762352024320!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <p class="map-label">Kashi Map</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- <section class="about-section">
+        <div class="section-header-about">
+            <h3>About RAMESHWARAM</h3>
+            <p>Rameshwaram is a holy island town in Tamil Nadu, famous for its grand temples, sacred *teerthams*, and spiritual significance as one of the Char Dham pilgrimage sites. Discover the divine spirit of India with Pal Hotel, close to the sea and vibrant local life.</p>
+        </div>
+
+        <div class="about-content-grid">
+            <div class="about-image-container">
+                </div>
+
+            <div class="about-map-container">
+                <p class="map-placeholder">Map Placeholder (e.g., Google Map of the location)</p>
+                <p class="map-label">Rameshwaram Map</p>
+            </div>
+        </div>
+    </section> -->
+
+    <section class="landmarks-section">
+        <div class="section-header-landmarks">
+            <h3>Popular Landmarks</h3>
+        </div>
+
+        <div class="landmarks-grid">
+            <div class="landmark-card">
+                <h4>Ramanathaswamy Temple</h4>
+                <p>One of the twelve Jyotirlinga temples dedicated to Lord Shiva, famous for its magnificent corridors and the 22 holy water bodies (*teerthams*) inside the temple premises.</p>
+            </div>
+
+            <div class="landmark-card">
+                <h4>Agni Theertham</h4>
+                <p>This sacred beach on the Bay of Bengal is where pilgrims take a holy dip before entering the main temple. It is one of the 64 sacred *teerthams* in Rameshwaram, significant for ancestral rituals.</p>
+            </div>
+
+            <div class="landmark-card">
+                <h4>Pamban Bridge</h4>
+                <p>An engineering marvel connecting Rameshwaram Island to mainland India. It is a beautiful sight, offering stunning views of the sea, and includes a railway bridge and a road bridge.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col about-us">
+                <h4 class="footer-logo">Paradise View</h4>
+                <p class="about-text">
+                    The service at the Hotel Monteleone was exceptional. There was absolutely no issue that 
+                    was not addressed timely and with satisfactory results. We were particularly impressed 
+                    with how the hotel staff anticipated our needs (periodically coming by the Board Room to check with us).
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h5>Quick links</h5>
+                <ul>
+                    <li><a href="booking.html">Room booking</a></li>
+                    <li><a href="rooms.html">Rooms</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="rooms.html">Explore</a></li>
+                </ul>
+            </div>
+
+            <!-- <div class="footer-col">
+                <h5>Company</h5>
+                <ul>
+                    <li><a href="#">Privacy policy</a></li>
+                    <li><a href="#">Refund policy</a></li>
+                    <li><a href="#">F.A.Q</a></li>
+                    <li><a href="about-us.html">About</a></li>
+                </ul>
+            </div> -->
+
+            <div class="footer-col">
+                <h5>Social media</h5>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col newsletter-col">
+                <h5>Newsletter</h5>
+                <p>Kindly subscribe to our newsletter to get latest deals on our rooms and vacation discount.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="copyright-bar">
+            <p>Paradise view 2023</p>
+        </div>
+    </footer>
+    
+    <!-- <br><br><br><br><br><br><br><br><br><br> -->
+    <script src="script.js"></script>
+</body>
+</html>
